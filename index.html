@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Unicons for icons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="uil uil-shield-check logo-icon"></i>
+                <h2>RiskTracker</h2>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active">
+                    <i class="uil uil-create-dashboard"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item">
+                    <i class="uil uil-folder"></i>
+                    <span>Projects</span>
+                </div>
+                <div class="menu-item">
+                    <i class="uil uil-chart-pie-alt"></i>
+                    <span>Analytics</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-widget">
+                <div class="widget-content">
+                    <h4>Overview</h4>
+                    <p>Total logged risks:</p>
+                    <h3 id="total-risks-count">0</h3>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h3>Risk Dashboard</h3>
+                    <p>Manage and monitor organizational risks.</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i class="uil uil-search"></i>
+                        <input type="text" id="search-input" placeholder="Search risks...">
+                    </div>
+                    <button id="add-risk-btn" class="btn btn-primary">
+                        <i class="uil uil-plus"></i> New Risk
+                    </button>
+                    <!-- Grouping control -->
+                    <div class="grouping-control">
+                        <label for="group-by"><i class="uil uil-layer-group"></i> Group by:</label>
+                        <select id="group-by">
+                            <option value="none">None</option>
+                            <option value="project">Project</option>
+                            <option value="category">Category</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(134, 239, 172, 0.2); color: #15803d;">
+                        <i class="uil uil-shield"></i>
+                    </div>
+                    <div class="stat-details">
+                        <div class="stat-value" id="count-negligible">0</div>
+                        <div class="stat-label">Negligible</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(253, 224, 71, 0.2); color: #a16207;">
+                        <i class="uil uil-info-circle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <div class="stat-value" id="count-minor">0</div>
+                        <div class="stat-label">Minor</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(251, 146, 60, 0.2); color: #c2410c;">
+                        <i class="uil uil-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <div class="stat-value" id="count-moderate">0</div>
+                        <div class="stat-label">Moderate</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(248, 113, 113, 0.2); color: #b91c1c;">
+                        <i class="uil uil-engine-warning"></i>
+                    </div>
+                    <div class="stat-details">
+                        <div class="stat-value" id="count-significant">0</div>
+                        <div class="stat-label">Significant</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(220, 38, 38, 0.2); color: #7f1d1d;">
+                        <i class="uil uil-exclamation-octagon"></i>
+                    </div>
+                    <div class="stat-details">
+                        <div class="stat-value" id="count-extreme">0</div>
+                        <div class="stat-label">Extreme</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Table Container -->
+            <div class="table-container">
+                <table class="risk-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Project</th>
+                            <th>Category</th>
+                            <th>Likelihood</th>
+                            <th>Impact</th>
+                            <th>Score</th>
+                            <th>Mitigation Strategy</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="risk-table-body">
+                        <!-- Risks will be injected here via JS -->
+                    </tbody>
+                </table>
+                <div id="empty-state" class="empty-state hidden">
+                    <i class="uil uil-folder-info" style="font-size: 3rem; color: var(--text-muted);"></i>
+                    <p>No risks logged yet. Click "New Risk" to get started.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="risk-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Log New Risk</h2>
+                <button id="close-modal-btn" class="icon-btn"><i class="uil uil-times"></i></button>
+            </div>
+            <form id="risk-form">
+                <input type="hidden" id="risk-id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project">Project / Event Name</label>
+                        <input type="text" id="project" required placeholder="e.g. Theater Festival">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input type="text" id="category" required placeholder="e.g. Operational, Financial...">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Risk Description</label>
+                    <textarea id="description" required rows="2" placeholder="Describe the risk briefly..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="likelihood">Chance / Likelihood</label>
+                        <select id="likelihood" required>
+                            <option value="" disabled selected>Select likelihood...</option>
+                            <option value="1">Highly Unlikely/Rare (1)</option>
+                            <option value="2">Unlikely (2)</option>
+                            <option value="3">Possible (3)</option>
+                            <option value="4">Probable (4)</option>
+                            <option value="5">Almost certain (5)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="impact">Impact / Consequence</label>
+                        <select id="impact" required>
+                            <option value="" disabled selected>Select impact...</option>
+                            <option value="1">Insignificant (1)</option>
+                            <option value="2">Minor (2)</option>
+                            <option value="3.5">Moderate (3.5)</option>
+                            <option value="5.25">Major (5.25)</option>
+                            <option value="6.25">Extreme/Catastrophic (6.25)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="score-preview">
+                    <span>Projected Risk Score: </span>
+                    <strong id="preview-score">--</strong>
+                    <span id="preview-badge" class="badge">--</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mitigation">Mitigation Strategy</label>
+                    <textarea id="mitigation" required rows="2" placeholder="How will we prevent or respond to this?"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Risk Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
